@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cultre Boat | Creative Studio for Brand Strategy &amp; Digital Creation</title>
+<meta name="description" content="Everybody loves a good story, and we love to build them. Cultre Boat is a creative studio specialising in brand strategy, PR, social media and digital creation.">
+<meta name="theme-color" content="#2a4862">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Bellota+Text:wght@300;400&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue-1:#2f78bd; --blue-2:#153b69; --sky:#9CCBFF; --ink:#fff; --muted:#CFE3F7; --cream:#F4EEE2;
+  --shadow:0 22px 44px rgba(4,22,52,.5);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  min-height:100vh;color:var(--ink);font-family:"Bellota Text",sans-serif;font-weight:300;
+  background:
+    radial-gradient(900px 520px at 72% 18%,rgba(130,200,255,.38),transparent 62%),
+    radial-gradient(760px 520px at 8% 95%,rgba(10,40,85,.85),transparent 62%),
+    linear-gradient(180deg,var(--blue-1) 0%,var(--blue-2) 100%) fixed;
+  overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.bn{font-family:"Bebas Neue",sans-serif;font-weight:400;letter-spacing:.06em;text-shadow:0 6px 28px rgba(2,24,60,.35)}
+.eyebrow{font-size:clamp(16px,1.6vw,22px);letter-spacing:.22em;color:var(--muted);margin-bottom:8px}
+
+/* ---------- top bar ---------- */
+.top{position:fixed;inset:0 0 auto 0;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:28px clamp(20px,4.5vw,56px)}
+.icons{display:flex;gap:24px;align-items:center}
+.icons svg{width:28px;height:28px;stroke:#fff;fill:none;stroke-width:1.5}
+.icons a,.burger{min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center}
+.burger{flex-direction:column;gap:7px}
+.burger span{display:block;width:32px;height:2px;background:#fff;transition:transform .3s,opacity .3s}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(9px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-9px) rotate(-45deg)}
+
+/* ---------- menu overlay ---------- */
+.menu{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;justify-content:center;padding:120px clamp(24px,9vw,120px) 80px;
+  background:radial-gradient(900px 520px at 72% 18%,rgba(130,200,255,.38),transparent 62%),linear-gradient(180deg,var(--blue-1),var(--blue-2));
+  opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}
+.menu.open{opacity:1;visibility:visible}
+.menu-cols{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap}
+.menu ul{list-style:none;display:flex;flex-direction:column;gap:12px}
+.menu .big{font-size:clamp(52px,9vw,110px);line-height:1;display:block;transition:color .25s}
+.menu .big:hover,.menu .big[aria-current="page"]{color:var(--sky)}
+.menu .right{text-align:right}
+.menu .socials{position:absolute;bottom:36px;left:0;right:0;display:flex;justify-content:center;gap:clamp(18px,4vw,40px);font-size:clamp(16px,1.6vw,20px);letter-spacing:.16em}
+.menu .socials a:hover{color:var(--sky)}
+
+/* ---------- pages ---------- */
+main{min-height:100vh}
+.page{display:none;min-height:100vh;padding:130px clamp(20px,4.5vw,56px) 60px}
+.page.active{display:flex;flex-direction:column;justify-content:center;animation:enter .6s ease both}
+@keyframes enter{from{opacity:0}to{opacity:1}}
+
+/* image placeholders: replace background with  background:url(images/your-photo.jpg) center/cover  */
+.ph{position:relative;overflow:hidden;border-radius:6px;box-shadow:var(--shadow),0 0 0 1px rgba(255,255,255,.12);background-size:cover;background-position:center}
+.ph::before{content:"";position:absolute;left:26%;right:26%;top:30%;bottom:-8%;border-radius:50% 50% 0 0/34% 34% 0 0;background:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,.08))}
+.ph::after{content:"";position:absolute;left:41%;width:18%;top:12%;height:20%;border-radius:50%;background:rgba(255,255,255,.34)}
+.ph.photo::before,.ph.photo::after{display:none} /* add class "photo" once a real image is set */
+.c1{background:linear-gradient(160deg,#7a1f2b,#d9a6a0)}.c2{background:linear-gradient(160deg,#b98a5e,#f0d3b0)}
+.c3{background:linear-gradient(160deg,#e9d6c9,#9b6b5a)}.c4{background:linear-gradient(160deg,#cfc7c0,#5a6a7a)}
+.c5{background:linear-gradient(160deg,#f3e6d8,#c98f86)}.c6{background:linear-gradient(160deg,#a9bfd6,#31506f)}
+
+/* ---------- home: scroll-driven image tunnel ---------- */
+.page.home{padding:0;min-height:0}
+.page.home.active{display:block;animation:none}
+.stage{position:sticky;top:0;height:100vh;overflow:hidden;perspective:900px;perspective-origin:50% 50%}
+.item{position:absolute;left:50%;top:50%;will-change:transform,opacity;visibility:hidden;opacity:0}
+.tile{width:var(--w,260px);aspect-ratio:3/4;border:3px solid #3C8FD2;border-radius:2px;box-shadow:var(--shadow);background-size:cover;background-position:center;background-color:#1f4f86}
+.word{font-size:clamp(90px,17vw,230px);line-height:1;white-space:nowrap;display:block;color:#fff;text-shadow:0 10px 50px rgba(2,24,60,.55)}
+.word.out{color:transparent;-webkit-text-stroke:2px #fff;text-shadow:none}
+.word:hover{color:var(--sky);-webkit-text-stroke-color:var(--sky)}
+.cue{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);font-size:20px;letter-spacing:.2em;color:#DCE7F0;text-align:center;z-index:5;pointer-events:none;transition:opacity .4s}
+.cue::after{content:"";display:block;width:1px;height:34px;margin:8px auto 0;background:linear-gradient(#fff,transparent)}
+
+/* ---------- custom cursor: white dot + blue ring (desktop mouse only) ---------- */
+.cur-dot,.cur-ring{position:fixed;top:0;left:0;pointer-events:none;z-index:9999;border-radius:50%;opacity:0;transition:opacity .3s}
+.cur-dot{width:8px;height:8px;background:#fff;transition:opacity .3s,translate 75ms ease-out}
+.cur-ring{width:80px;height:80px;border:3px solid #3080ff;transition:opacity .3s,translate .3s ease-out,scale .3s,background-color .3s}
+.cur-on .cur-dot{opacity:1}.cur-on .cur-ring{opacity:.8}
+.cur-ring.hover{scale:1.5;background-color:rgba(48,128,255,.15)}
+.has-cursor,.has-cursor *{cursor:none!important}
+
+/* ---------- design ---------- */
+.split{display:grid;grid-template-columns:1fr 1.3fr;gap:clamp(24px,5vw,56px);align-items:center}
+.title{font-size:clamp(80px,13vw,160px);line-height:.95}
+.list{list-style:none;margin-top:24px;display:grid;gap:8px;font-size:clamp(22px,2.4vw,30px)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:260px 200px;gap:14px}
+.grid2 .tall{grid-row:1/3}
+.band{margin:48px calc(-1*clamp(20px,4.5vw,56px)) -60px;background:#3C8FD2;color:#0B2540;text-align:center;padding:18px;font-size:clamp(18px,2.2vw,26px);letter-spacing:.2em;text-shadow:none}
+
+/* ---------- PR ---------- */
+.pr-grid{display:grid;grid-template-columns:.7fr 2fr;gap:clamp(24px,5vw,56px);align-items:center}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:18px}
+.card{background:var(--cream);color:#1b1b1b;padding:22px;border-radius:6px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px;min-height:420px;transition:transform .3s}
+.card:hover{transform:translateY(-6px)}
+.card small{font-size:15px;letter-spacing:.16em;color:#6B5B45;font-family:"Bebas Neue",sans-serif}
+.card h3{font-family:"Playfair Display",serif;font-weight:700;font-size:32px;line-height:1.05}
+.card .ph{flex:1;min-height:150px;box-shadow:none}
+
+/* ---------- social ---------- */
+.clients{list-style:none}
+.clients a{display:block;font-size:clamp(48px,7vw,84px);line-height:1.1;transition:color .25s}
+.clients a:hover,.clients a[aria-current="true"]{color:var(--sky)}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:clamp(130px,17vw,210px);gap:12px}
+.gallery .tall{grid-row:1/3}
+.pager{display:flex;justify-content:space-between;align-items:center;margin-top:16px;font-size:22px;letter-spacing:.16em}
+.pager button:hover{color:var(--sky)}
+
+/* ---------- about ---------- */
+.about h1{font-size:clamp(48px,7.2vw,92px);line-height:1.02;max-width:1050px;margin:16px 0 28px}
+.about p.lead{font-family:"Bebas Neue",sans-serif;font-size:clamp(22px,2.5vw,32px);line-height:1.3;letter-spacing:.06em;max-width:900px;color:#E4EEF8}
+.stats{display:flex;gap:80px;margin-top:36px;flex-wrap:wrap}
+.stats b{display:block;font-size:clamp(64px,8vw,96px);line-height:1;font-weight:400}
+.stats span{font-size:20px;letter-spacing:.16em;color:var(--muted)}
+.strip{display:flex;margin:40px calc(-1*clamp(20px,4.5vw,56px)) -60px;height:150px}
+.strip .ph{flex:1;border-radius:0;box-shadow:none}
+
+/* ---------- contact ---------- */
+.contact{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(32px,7vw,96px);align-items:center}
+.contact h1{font-size:clamp(44px,6.5vw,84px);line-height:1.02}
+form{display:grid;gap:22px}
+label{display:block;font-family:"Bebas Neue",sans-serif;font-size:18px;letter-spacing:.14em}
+input,textarea{width:100%;font:inherit;font-size:18px;color:#fff;background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.6);padding:10px 0;outline:none}
+input:focus,textarea:focus{border-bottom-color:#fff}
+.send{justify-self:start;background:linear-gradient(135deg,#fff,#CFE3F7);color:var(--blue-2);border-radius:999px;box-shadow:0 14px 30px rgba(4,22,52,.4);padding:14px 48px;font-family:"Bebas Neue",sans-serif;font-size:22px;letter-spacing:.18em;transition:transform .2s}
+.send:hover{transform:translateY(-2px)}
+.foot-social{display:flex;gap:32px;margin-top:40px;font-family:"Bebas Neue",sans-serif;font-size:20px;letter-spacing:.16em}
+
+/* ---------- responsive / motion ---------- */
+@media (max-width:860px){
+  .split,.pr-grid,.contact{grid-template-columns:1fr}
+  .menu .right{text-align:left}
+  .word.social{top:52%}
+  .stats{gap:40px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!-- top bar: swap the three SVGs for your /Vector 4.png, /Group 2.png, /Vector 3.png logo files if you prefer -->
+<div class="cur-ring" id="curRing" aria-hidden="true"></div><div class="cur-dot" id="curDot" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="icons">
+    <a href="#home" aria-label="Cultre Boat home"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><path d="M12 7v14M7 11h10M4 15c0 4 4 6 8 6s8-2 8-6"/></svg></a>
+    <a href="#social" aria-label="Social"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="M15 15l6 6"/></svg></a>
+    <a href="#about" aria-label="About"><svg viewBox="0 0 24 24"><path d="M9 21V10h6v11M8 10l1-4h6l1 4M12 3v3M6 21h12"/></svg></a>
+  </div>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+</header>
+
+<nav class="menu" id="menu" aria-label="Main menu">
+  <div class="menu-cols">
+    <ul>
+      <li><a class="big bn" href="#design">DESIGN</a></li>
+      <li><a class="big bn" href="#pr">PR</a></li>
+      <li><a class="big bn" href="#social">SOCIAL</a></li>
+    </ul>
+    <ul class="right">
+      <li><a class="big bn" href="#about">ABOUT</a></li>
+      <li><a class="big bn" href="#contact">CONTACT</a></li>
+    </ul>
+  </div>
+  <div class="socials bn">
+    <a href="https://www.facebook.com/profile.php?id=100016109957685" target="_blank" rel="noopener noreferrer">FACEBOOK</a>
+    <a href="https://www.instagram.com/cultreboat/" target="_blank" rel="noopener noreferrer">INSTAGRAM</a>
+    <a href="https://www.linkedin.com/company/cultre-boat/posts/?feedView=all" target="_blank" rel="noopener noreferrer">LINKEDIN</a>
+  </div>
+</nav>
+
+<main>
+  <!-- HOME: scroll to fly through the work, click PR / SOCIAL / DESIGN to select -->
+  <section class="page home active" id="home" aria-label="Home">
+    <div class="stage" id="stage">
+      <div class="item" data-x="-18" data-y="-6"><div class="tile" style="--w:300px;background-image:url('images/img1.webp')"></div></div>
+      <div class="item" data-x="20" data-y="-14"><div class="tile" style="--w:250px;background-image:url('images/img2.webp')"></div></div>
+      <div class="item" data-x="-8" data-y="0"><a class="word bn out" href="#pr">PR</a></div>
+      <div class="item" data-x="-26" data-y="10"><div class="tile" style="--w:260px;background-image:url('images/img3.webp')"></div></div>
+      <div class="item" data-x="24" data-y="8"><div class="tile" style="--w:300px;background-image:url('images/img4.webp')"></div></div>
+      <div class="item" data-x="-10" data-y="-18"><div class="tile" style="--w:230px;background-image:url('images/img5.webp')"></div></div>
+      <div class="item" data-x="6" data-y="4"><a class="word bn " href="#social">SOCIAL</a></div>
+      <div class="item" data-x="22" data-y="-8"><div class="tile" style="--w:280px;background-image:url('images/img6.webp')"></div></div>
+      <div class="item" data-x="-24" data-y="-10"><div class="tile" style="--w:250px;background-image:url('images/img7.webp')"></div></div>
+      <div class="item" data-x="6" data-y="14"><div class="tile" style="--w:300px;background-image:url('images/img8.webp')"></div></div>
+      <div class="item" data-x="-18" data-y="12"><div class="tile" style="--w:240px;background-image:url('images/img9.webp')"></div></div>
+      <div class="item" data-x="0" data-y="-2"><a class="word bn out" href="#design">DESIGN</a></div>
+      <div class="item" data-x="20" data-y="12"><div class="tile" style="--w:270px;background-image:url('images/img10.webp')"></div></div>
+      <div class="item" data-x="-22" data-y="-8"><div class="tile" style="--w:260px;background-image:url('images/img11.webp')"></div></div>
+      <div class="item" data-x="8" data-y="-16"><div class="tile" style="--w:240px;background-image:url('images/img12.webp')"></div></div>
+      <div class="item" data-x="0" data-y="2"><div class="tile" style="--w:300px;background-image:url('images/img13.webp')"></div></div>
+    </div>
+    <div class="cue bn" id="cue">SCROLL AND SELECT</div>
+  </section>
+
+  <!-- DESIGN -->
+  <section class="page" id="design" aria-label="Design">
+    <div class="split">
+      <div>
+        <p class="eyebrow bn">DECODING BRANDS</p>
+        <h1 class="title bn">DESIGN</h1>
+        <ul class="list bn"><li>Brand Identity Design</li><li>Tone of Voice</li><li>Creative Direction and Strategy</li></ul>
+      </div>
+      <div class="grid2"><div class="ph tall photo" style="background-image:url('images/img6.webp')"></div><div class="ph photo" style="background-image:url('images/img7.webp')"></div><div class="ph photo" style="background-image:url('images/img8.webp')"></div></div>
+    </div>
+    <div class="band bn">CREATIVE DIRECTION AND STRATEGY · BRAND POSITIONING</div>
+  </section>
+
+  <!-- PR -->
+  <section class="page" id="pr" aria-label="PR">
+    <div class="pr-grid">
+      <div><p class="eyebrow bn">PRESS AND FEATURES</p><h1 class="title bn" style="font-size:clamp(110px,16vw,200px)">PR</h1><p class="bn" style="font-size:24px;letter-spacing:.12em;color:#DCE7F0;margin-top:16px">PR STRATEGY · MEDIA COVERAGE</p></div>
+      <div class="cards">
+        <article class="card"><small>[PUBLICATION]</small><h3>Style Plate</h3><div class="ph photo" style="background-image:url('images/img9.webp')"></div></article>
+        <article class="card"><small>[PUBLICATION]</small><h3>Names to Know</h3><div class="ph photo" style="background-image:url('images/img10.webp')"></div></article>
+        <article class="card"><small>[PUBLICATION]</small><h3>First Hand Fashion</h3><div class="ph photo" style="background-image:url('images/img11.webp')"></div></article>
+        <article class="card"><small>[PUBLICATION]</small><h3>Celebrity Chic</h3><div class="ph photo" style="background-image:url('images/img12.webp')"></div></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOCIAL -->
+  <section class="page" id="social" aria-label="Social">
+    <div class="split" style="grid-template-columns:1fr 1.2fr">
+      <div>
+        <p class="eyebrow bn">SOCIAL · SELECT A CLIENT</p>
+        <ul class="clients bn">
+          <li><a href="#" aria-current="true">NUPUR GULATI</a></li>
+          <li><a href="#">ODDCAT</a></li>
+          <li><a href="#">OKAMI</a></li>
+          <li><a href="#">SANJUKTA JAIN</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="gallery"><div class="ph tall photo" style="background-image:url('images/img13.webp')"></div><div class="ph photo" style="background-image:url('images/img5.webp')"></div><div class="ph photo" style="background-image:url('images/img7.webp')"></div><div class="ph photo" style="background-image:url('images/img9.webp')"></div><div class="ph photo" style="background-image:url('images/img11.webp')"></div></div>
+        <div class="pager bn"><button aria-label="Previous">← PREV</button><span>1 / 4</span><button aria-label="Next">NEXT →</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="page about" id="about" aria-label="About">
+    <p class="eyebrow bn">ABOUT US</p>
+    <h1 class="bn">EVERYBODY LOVES A GOOD STORY AND WE LOVE TO BUILD THEM.</h1>
+    <p class="lead">WE’RE A CREATIVE STUDIO THAT SPECIALIZES IN BRAND STRATEGY AND DIGITAL CREATION, WHO ENJOY A CLOSE WORKING RELATIONSHIP WITH EACH OF OUR CLIENTS AND ENGAGING IN MEANINGFUL DIGITAL EXPERIENCES.</p>
+    <div class="stats bn"><div><b>10+</b><span>[LABEL]</span></div><div><b>50+</b><span>[LABEL]</span></div></div>
+    <div class="strip" aria-hidden="true"><div class="ph photo" style="background-image:url('images/img8.webp')"></div><div class="ph photo" style="background-image:url('images/img10.webp')"></div><div class="ph photo" style="background-image:url('images/img12.webp')"></div></div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="page" id="contact" aria-label="Contact">
+    <div class="contact">
+      <h1 class="bn">TELL US ABOUT YOUR PROJECT AND FIND OUT HOW WE CAN HELP YOUR BUSINESS GROW</h1>
+      <div>
+        <form id="form" novalidate>
+          <div><label for="name">NAME</label><input id="name" name="name" type="text" autocomplete="name" required></div>
+          <div><label for="email">EMAIL</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+          <div><label for="msg">TELL US ABOUT YOUR PROJECT</label><textarea id="msg" name="message" rows="3" required></textarea></div>
+          <button class="send" type="submit">SEND</button>
+          <p id="status" role="status" class="bn" style="letter-spacing:.1em;font-size:20px"></p>
+        </form>
+        <div class="foot-social">
+          <a href="https://www.facebook.com/profile.php?id=100016109957685" target="_blank" rel="noopener noreferrer">FACEBOOK</a>
+          <a href="https://www.instagram.com/cultreboat/" target="_blank" rel="noopener noreferrer">INSTAGRAM</a>
+          <a href="https://www.linkedin.com/company/cultre-boat/posts/?feedView=all" target="_blank" rel="noopener noreferrer">LINKEDIN</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+  // Simple hash router: #home #design #pr #social #about #contact
+  const pages = [...document.querySelectorAll('.page')];
+  const menu = document.getElementById('menu');
+  const burger = document.getElementById('burger');
+
+  function setMenu(open){
+    menu.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', open);
+    burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  }
+  function route(){
+    const id = (location.hash || '#home').slice(1);
+    const target = pages.find(p => p.id === id) || pages[0];
+    pages.forEach(p => p.classList.toggle('active', p === target));
+    document.querySelectorAll('.menu .big').forEach(a =>
+      a.toggleAttribute('aria-current', a.getAttribute('href') === '#' + target.id));
+    document.querySelector('.cue').style.display = target.id === 'home' ? '' : 'none';
+    setMenu(false);
+    window.scrollTo(0, 0);
+  }
+  burger.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+  window.addEventListener('hashchange', route);
+  route();
+
+  // Contact form: front-end only. Connect to your backend / Formspree / EmailJS here.
+  document.getElementById('form').addEventListener('submit', e => {
+    e.preventDefault();
+    const f = e.target, s = document.getElementById('status');
+    if (!f.checkValidity()) { s.textContent = 'Please fill in your name, email and project details.'; return; }
+    s.textContent = 'Thank you. We will get back to you soon.';
+    f.reset();
+  });
+
+  // ---------- Home: scroll-driven image tunnel ----------
+  (function(){
+    const home = document.getElementById('home');
+    const items = [...document.querySelectorAll('#stage .item')];
+    const GAP = 520, START = -1000;
+    const total = (items.length - 1) * GAP + 1700;
+    const clamp = (v,a,b) => Math.min(b, Math.max(a, v));
+    let ticking = false;
+
+    function size(){ home.style.height = (innerHeight + total * 0.8) + 'px'; }
+    function frame(){
+      ticking = false;
+      if (!home.classList.contains('active')) return;
+      const max = home.offsetHeight - innerHeight;
+      const p = max > 0 ? clamp(scrollY / max, 0, 1) : 0;
+      const cam = START + p * total;
+      items.forEach((el, i) => {
+        const z = cam - i * GAP;
+        const fadeIn  = clamp((z + 2200) / 1000, 0, 1);
+        const fadeOut = 1 - clamp((z - 300) / 400, 0, 1);
+        const o = Math.min(fadeIn, fadeOut);
+        const x = (+el.dataset.x) * innerWidth / 100, y = (+el.dataset.y) * innerHeight / 100;
+        el.style.transform = 'translate(-50%,-50%) translate3d(' + x + 'px,' + y + 'px,' + z + 'px)';
+        el.style.opacity = o;
+        el.style.visibility = o < .02 ? 'hidden' : 'visible';
+        el.style.pointerEvents = (o > .6 && z > -500 && z < 350) ? 'auto' : 'none';
+        el.style.zIndex = Math.round(z + 3000);
+      });
+      document.getElementById('cue').style.opacity = p > .02 ? .35 : 1;
+    }
+    function onScroll(){ if (!ticking){ ticking = true; requestAnimationFrame(frame); } }
+    addEventListener('scroll', onScroll, {passive:true});
+    addEventListener('resize', () => { size(); onScroll(); });
+    addEventListener('hashchange', () => setTimeout(() => { size(); onScroll(); }, 0));
+    size(); frame();
+  })();
+
+  // ---------- Custom cursor: white dot + blue ring (mouse only) ----------
+  (function(){
+    if (!matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+    const dot = document.getElementById('curDot'), ring = document.getElementById('curRing');
+    document.documentElement.classList.add('has-cursor');
+    addEventListener('mousemove', e => {
+      document.body.classList.add('cur-on');
+      dot.style.translate  = (e.clientX - 4)  + 'px ' + (e.clientY - 4)  + 'px';
+      ring.style.translate = (e.clientX - 40) + 'px ' + (e.clientY - 40) + 'px';
+      ring.classList.toggle('hover', !!e.target.closest('a,button,input,textarea,label'));
+    });
+    document.addEventListener('mouseleave', () => document.body.classList.remove('cur-on'));
+  })();
+</script>
+</body>
+</html>
